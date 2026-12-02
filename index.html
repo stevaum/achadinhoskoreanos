@@ -203,6 +203,7 @@ footer .kr{color:var(--pink2);font-size:1rem}
         <button class="tab" data-f="todos" aria-pressed="true"><span class="kr">전체</span>Todos</button>
         <button class="tab" data-f="beleza" aria-pressed="false"><span class="kr">뷰티</span>Beleza</button>
         <button class="tab" data-f="roupas" aria-pressed="false"><span class="kr">패션</span>Moda</button>
+        <button class="tab" data-f="diversao" aria-pressed="false"><span class="kr">놀이</span>Diversão</button>
       </div>
     </div>
     <div class="grid" id="grid"></div>
@@ -247,6 +248,9 @@ footer .kr{color:var(--pink2);font-size:1rem}
 {
 /* ====== EDITE AQUI ====== */
 const PRODUTOS = [
+  {nome:"Mini video game portátil com 400 jogos clássicos", categoria:"diversao", kr:"게임", motivo:"Jogos antigos dos anos 80 na palma da mão, 89% off", preco:"R$ 44,97", link:"https://s.shopee.com.br/5VXMVLf4zd", loja:"Shopee", imagem:"img/mini-game-box.jpg", cor:"linear-gradient(135deg,#7df9ff,#c9b6ff)"},
+  {nome:"Carrinho de controle remoto 360° com drift e gestos", categoria:"diversao", kr:"장난감", motivo:"Acrobacias, comando por gesto e jato d'água, nota 4,8", preco:"R$ 84,56", link:"https://s.shopee.com.br/9AQesHiLDL", loja:"Shopee", imagem:"img/carrinho-rc-360.jpg", cor:"linear-gradient(135deg,#c9b6ff,#ff8cc0)"},
+  {nome:"Short de tactel premium masculino (praia e academia)", categoria:"roupas", kr:"반바지", motivo:"Mais de 4 mil vendidos, nota 4,9, várias estampas", preco:"R$ 26,45", link:"https://s.shopee.com.br/4VepJlplBV", loja:"Shopee", imagem:"img/short-tactel-praia.jpg", cor:"linear-gradient(135deg,#ffd36e,#7df9ff)"},
   {nome:"Kit Kokeshi: Pele de Porcelana + Olhos de Gueixa", categoria:"beleza", kr:"꿀템", motivo:"Creme facial + hidratante pra área dos olhos, nota 4,9 na Shopee", preco:"R$ 39,90", link:"https://s.shopee.com.br/LozZDb6p7", loja:"Shopee", imagem:"img/kit-kokeshi.jpg", cor:"linear-gradient(135deg,#ff8cc0,#c9b6ff)"},
   {nome:"Principia Gel de Limpeza Suave GL-02 (200 g)", categoria:"beleza", kr:"클렌징", motivo:"Primeiro passo da rotina coreana, 60 mil+ vendidos", preco:"R$ 38,70", link:"https://s.shopee.com.br/2La4dd1uBY", loja:"Shopee", imagem:"https://down-br.img.susercontent.com/file/br-11134207-81z1k-mfvjjhfmqcjp5b", cor:"linear-gradient(135deg,#ff8cc0,#c9b6ff)"},
   {nome:"Principia Kit Pele Radiante: Sérum Niacinamida NC-10 + Hialurônico AH-2", categoria:"beleza", kr:"세럼", motivo:"Dupla de séruns que combina com o gel de limpeza", preco:"R$ 96,90", link:"https://s.shopee.com.br/1LhXS14O6A", loja:"Shopee", imagem:"https://down-br.img.susercontent.com/file/br-11134207-81z1k-mhj6ax8o4jk325", cor:"linear-gradient(135deg,#ffb38a,#ff4f9a)"},
@@ -292,7 +296,7 @@ const card=p=>{
   return `<article class="card">
     <div class="ph" style="background:${p.cor}">${ph}${p.loja?`<span class="store">${p.loja}</span>`:''}${fh}</div>
     <div class="cb">
-      <span class="cat">${p.categoria==='beleza'?'뷰티 · Beleza':'패션 · Moda'}</span>
+      <span class="cat">${p.categoria==='beleza'?'뷰티 · Beleza':p.categoria==='diversao'?'놀이 · Diversão':'패션 · Moda'}</span>
       <span class="name">${p.nome}</span>
       <span class="why">${p.motivo}</span>
       ${p.preco?`<span class="price">${p.preco}</span>`:''}
